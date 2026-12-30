@@ -1,7 +1,7 @@
 name: sahib_al_quran
 description: "صاحب القرآن — تطبيق جامع شامل لحفظ القرآن الكريم وتثبيته ومراجعته بالذكاء الاصطناعي والمصحف البصري"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.8.0
@@ -33,8 +33,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/data/quran_bundle.json.gz
-    - assets/data/mutashabihat.json.gz
+    - assets/data/quran_bundle.json
+    - assets/data/mutashabihat.json
     - assets/images/app_icon.png
   fonts:
     - family: AmiriQuran

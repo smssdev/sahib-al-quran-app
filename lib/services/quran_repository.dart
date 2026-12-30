@@ -1,8 +1,10 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../models/quran_models.dart';
 import 'arabic_matcher.dart';
+
+Map<String, dynamic> _decodeJsonMap(String raw) => json.decode(raw) as Map<String, dynamic>;
 
 /// Fast 100% offline repository for all 114 surahs, 6,236 ayahs, 604 Madani pages,
 /// Tajweed annotations, Tafsir Muyassar, Mutashabihat index, and Visual Memory Link helpers.
@@ -21,9 +23,8 @@ class QuranRepository {
   Future<void> ensureLoaded() async {
     if (_loaded) return;
 
-    final quranGz = await rootBundle.load('assets/data/quran_bundle.json.gz');
-    final quranJsonStr = utf8.decode(gzip.decode(quranGz.buffer.asUint8List()));
-    final quranMap = json.decode(quranJsonStr) as Map<String, dynamic>;
+    final quranJsonStr = await rootBundle.loadString('assets/data/quran_bundle.json');
+    final quranMap = await compute(_decodeJsonMap, quranJsonStr);
 
     surahs.clear();
     for (final s in quranMap['surahs'] as List<dynamic>) {
@@ -46,9 +47,8 @@ class QuranRepository {
     }
 
     // Load precomputed Mutashabihat index
-    final mutGz = await rootBundle.load('assets/data/mutashabihat.json.gz');
-    final mutJsonStr = utf8.decode(gzip.decode(mutGz.buffer.asUint8List()));
-    final mutMap = json.decode(mutJsonStr) as Map<String, dynamic>;
+    final mutJsonStr = await rootBundle.loadString('assets/data/mutashabihat.json');
+    final mutMap = await compute(_decodeJsonMap, mutJsonStr);
     mutashabihat.clear();
     mutMap.forEach((key, value) {
       final gid = int.parse(key);
